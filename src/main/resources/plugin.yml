@@ -1,0 +1,26 @@
+name: VaultCrates
+version: 1.0.0
+api-version: '1.21'
+main: dev.craftforge.vaultcrates.VaultCrates
+author: CraftForge
+description: Animated crate loot-box system with weighted rewards and PDC-based keys.
+
+commands:
+  vaultcrates:
+    description: VaultCrates admin command.
+    usage: /vaultcrates <give|preview|list|reload>
+    aliases: [vc, crates]
+    permission: vaultcrates.use
+
+permissions:
+  vaultcrates.use:
+    description: Allows use of base VaultCrates command.
+    default: op
+  vaultcrates.admin:
+    description: Allows give and reload subcommands.
+    default: op
+    children:
+      vaultcrates.use: true
+  vaultcrates.open:
+    description: Allows opening crates with keys.
+    default: true

@@ -1,0 +1,122 @@
+spin-duration-ticks: 100
+
+crates:
+  common:
+    display-name: "<gray><bold>Common Crate</bold></gray>"
+    key-material: TRIPWIRE_HOOK
+    key-name: "<gray>Common Key"
+    key-lore:
+      - "<dark_gray>Right-click a Common Crate to open."
+    rewards:
+      stone_stack:
+        material: STONE
+        amount: 64
+        name: "<gray>Stack of Stone"
+        weight: 50.0
+        rarity: "<gray>Common"
+        broadcast: false
+      iron_ingots:
+        material: IRON_INGOT
+        amount: 16
+        name: "<white>Iron Ingots"
+        weight: 30.0
+        rarity: "<white>Uncommon"
+        broadcast: false
+      gold_ingots:
+        material: GOLD_INGOT
+        amount: 8
+        name: "<gold>Gold Ingots"
+        weight: 15.0
+        rarity: "<gold>Rare"
+        broadcast: false
+      diamond:
+        material: DIAMOND
+        amount: 1
+        name: "<aqua>Diamond"
+        weight: 4.0
+        rarity: "<aqua>Epic"
+        commands:
+          - "say <player> found a Diamond in a Common Crate!"
+        broadcast: true
+      emerald:
+        material: EMERALD
+        amount: 1
+        name: "<green>Emerald"
+        weight: 1.0
+        rarity: "<green>Legendary"
+        commands:
+          - "say <player> pulled a Legendary Emerald from the Common Crate!"
+          - "title <player> title {\"text\":\"LEGENDARY WIN!\",\"color\":\"green\"}"
+        broadcast: true
+
+  legendary:
+    display-name: "<gradient:gold:yellow><bold>Legendary Crate</bold></gradient>"
+    key-material: BLAZE_ROD
+    key-name: "<gold>Legendary Key"
+    key-lore:
+      - "<yellow>Right-click a Legendary Crate to open."
+      - "<gray>A key of immense power..."
+    rewards:
+      diamond_block:
+        material: DIAMOND_BLOCK
+        amount: 1
+        name: "<aqua>Diamond Block"
+        weight: 30.0
+        rarity: "<aqua>Epic"
+        broadcast: false
+      netherite_ingot:
+        material: NETHERITE_INGOT
+        amount: 1
+        name: "<dark_gray>Netherite Ingot"
+        weight: 20.0
+        rarity: "<dark_gray>Rare"
+        commands:
+          - "say <player> won Netherite from the Legendary Crate!"
+        broadcast: true
+      elytra:
+        material: ELYTRA
+        amount: 1
+        name: "<light_purple>Elytra"
+        weight: 10.0
+        rarity: "<light_purple>Legendary"
+        commands:
+          - "broadcast <player> won an Elytra from the Legendary Crate!"
+        broadcast: true
+      totem:
+        material: TOTEM_OF_UNDYING
+        amount: 2
+        name: "<yellow>Totem of Undying"
+        weight: 25.0
+        rarity: "<gold>Uncommon"
+        broadcast: false
+      god_apple:
+        material: ENCHANTED_GOLDEN_APPLE
+        amount: 1
+        name: "<gold>Enchanted Golden Apple"
+        weight: 14.0
+        rarity: "<gold>Rare"
+        broadcast: false
+      beacon:
+        material: BEACON
+        amount: 1
+        name: "<white><bold>Beacon</bold></white>"
+        weight: 1.0
+        rarity: "<red>MYTHIC"
+        commands:
+          - "broadcast <yellow><player></yellow> <red>pulled a MYTHIC BEACON from the Legendary Crate!"
+          - "playsound minecraft:ui.toast.challenge_complete master <player> ~ ~ ~ 1 1"
+        broadcast: true
+
+messages:
+  no-permission: "<red>You do not have permission to do that."
+  no-key: "<red>You don't have a key for this crate."
+  crate-not-found: "<red>Unknown crate: <crate>."
+  player-not-found: "<red>Player not found: <player>."
+  keys-given: "<green>Gave <amount>x <white><crate> Key</white> to <player>."
+  keys-received: "<green>You received <amount>x <white><crate> Key</white>."
+  reward-won: "<green>You won: <reward>!"
+  broadcast-win: "<yellow><player></yellow> <gray>opened a <white><crate></white> and won <reward><gray>!"
+  config-reloaded: "<green>VaultCrates config reloaded."
+  invalid-amount: "<red>Amount must be a positive integer."
+  usage-give: "<red>Usage: /vc give <player> <crate> <amount>"
+  usage-preview: "<red>Usage: /vc preview <crate>"
